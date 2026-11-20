@@ -1,0 +1,155 @@
+.section {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 60% at 80% 20%,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza os elementos internamente */
+  text-align: center; /* Centraliza o texto */
+  margin-left: auto; /* Centraliza o bloco na tela */
+  margin-right: auto; /* Centraliza o bloco na tela */
+  gap: 0.625rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  max-width: 520px;
+}
+
+.eyebrow {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-white);
+  line-height: 1.1;
+}
+
+/* ── Grid de cards ──────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+  cursor: default;
+}
+
+.card:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+.cardNum {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: rgba(255, 255, 255, 0.18);
+  line-height: 1;
+  display: block;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  color: var(--color-white);
+  line-height: 1.25;
+}
+
+.cardText {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+  flex: 1;
+}
+
+/* ── Responsivo ──────────────────────────────── */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* ── 3º Card no Tablet: Ocupa 100% usando CSS Grid ── */
+  .grid > article:last-child {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 1.5rem;
+    row-gap: 0.5rem;
+    align-items: start; /* Garante que os elementos fiquem alinhados ao topo e à esquerda */
+  }
+
+  .grid > article:last-child .cardNum {
+    grid-column: 1;
+    grid-row: 1 / span 2; 
+    align-self: start;
+    margin-top: -0.25rem; 
+  }
+
+  .grid > article:last-child .cardTitle {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    text-align: left; /* Garante o alinhamento à esquerda */
+  }
+
+  .grid > article:last-child .cardText {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left; /* Garante o alinhamento à esquerda */
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── Reseta o 3º card no celular para voltar a ficar igual aos outros ── */
+  .grid > article:last-child {
+    grid-column: auto;
+    display: flex; 
+    flex-direction: column;
+    align-items: stretch; /* CORREÇÃO: Força o alinhamento natural à esquerda no celular */
+    gap: 1rem;
+  }
+
+  /* Reseta as propriedades do CSS grid */
+  .grid > article:last-child .cardNum,
+  .grid > article:last-child .cardTitle,
+  .grid > article:last-child .cardText {
+    grid-column: auto;
+    grid-row: auto;
+    margin: 0;
+  }
+}

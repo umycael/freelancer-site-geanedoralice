@@ -1,0 +1,141 @@
+.section {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+  position: relative;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 50% at 80% 30%,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.stars {
+  display: flex;
+  gap: 0.25rem;
+  color: var(--color-gold-light);
+}
+
+.starIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.text {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  flex-grow: 1;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--color-white);
+  line-height: 1.2;
+}
+
+.role {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* ── 3º Card no Tablet: Ocupa 100% e adota layout horizontal ── */
+  .card:last-child {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    
+    /* Transforma o interior do card em um grid de 2 colunas */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  /* A primeira coluna (estrelas + texto) */
+  .card:last-child > *:not(.author) {
+    grid-column: 1;
+  }
+  
+  /* A segunda coluna (informações da autora) */
+  .card:last-child .author {
+    grid-column: 2;
+    grid-row: 1 / span 2; /* Faz o autor ocupar a altura inteira do card na direita */
+    margin-top: 0;
+    justify-content: center; /* Centraliza a foto + nome */
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* ── Reseta o 3º card no celular para voltar a ficar igual aos outros ── */
+  .card:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .card:last-child .author {
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+}

@@ -1,0 +1,44 @@
+.placeholder {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #f5ebe0 0%, #e8d5b0 50%, #f0e4c8 100%);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(178, 132, 50, 0.06) 10px,
+    rgba(178, 132, 50, 0.06) 20px
+  );
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold-muted);
+}
+
+.icon {
+  opacity: 0.5;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}

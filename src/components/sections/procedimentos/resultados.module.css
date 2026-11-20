@@ -1,0 +1,175 @@
+.section {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+  position: relative;
+  overflow: hidden; /* Evita scroll horizontal na página */
+}
+
+/* ── Header Centralizado Padrão ───────────────────── */
+.headerWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.lineAccent {
+  height: 1px;
+  width: 2.5rem;
+  background: var(--color-gold);
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-muted);
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem); /* Padronizado com as outras seções */
+  color: var(--color-gold-dark);
+  line-height: 1.1;
+}
+
+.description {
+  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem); /* Tamanho padrão das outras seções */
+  line-height: 1.7;
+  color: var(--color-text-body);
+  max-width: 480px;
+  margin: 1.25rem auto 0; /* O 'auto' nas laterais força a centralização do parágrafo */
+}
+
+/* ── Controles de Navegação ──────────────────────── */
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.controlBtn {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(178, 132, 50, 0.25);
+  border-radius: var(--radius-md, 8px);
+  color: var(--color-gold-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.controlBtn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: rgba(178, 132, 50, 0.05);
+}
+
+/* ── Viewport Embla (O segredo do infinito) ──────── */
+.emblaWrapper {
+  width: 100%;
+  /* Sem max-width, permite que os cards vazem infinitamente para a direita no monitor */
+}
+
+.embla {
+  overflow: hidden;
+  cursor: grab;
+  /* Espaçamento corrigido: Fica igual ao site de referência, 
+     parando de empurrar para o centro em telas muito grandes */
+  padding-left: clamp(1.5rem, 5vw, 6rem);
+}
+.embla:active {
+  cursor: grabbing;
+}
+
+.emblaContainer {
+  display: flex;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .emblaContainer {
+    gap: 1.5rem;
+  }
+}
+
+/* ── Slides Responsivos ───────────────────────────── */
+.slide {
+  flex: 0 0 78%;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .slide {
+    flex: 0 0 50%;
+  }
+}
+
+@media (min-width: 768px) {
+  .slide {
+    flex: 0 0 36%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .slide {
+    flex: 0 0 28%;
+  }
+}
+
+/* ── Card & Imagem ───────────────────────────────── */
+.card {
+  aspect-ratio: 3 / 4;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: rgba(178, 132, 50, 0.05);
+  box-shadow: var(--shadow-sm);
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardDecor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(178, 132, 50, 0.1);
+  border-radius: var(--radius-xl);
+}
+
+/* ── Rodapé do Carrossel ──────────────────────────── */
+.footerNav {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.footerNavInner {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(178, 132, 50, 0.15);
+  text-align: center;
+  width: 100%;
+}
+
+.footerText {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-gold-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  justify-content: center;
+}

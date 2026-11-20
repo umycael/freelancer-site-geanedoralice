@@ -1,0 +1,91 @@
+.section {
+  background-color: var(--color-white);
+  padding-top: clamp(5rem, 10vw, 9rem);
+  padding-bottom: clamp(5rem, 10vw, 9rem);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Fundo decorativo ──────────────────────────────── */
+.decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.decorOrb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(300px, 60vw, 700px);
+  height: clamp(300px, 60vw, 700px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(178, 132, 50, 0.04) 0%,
+    transparent 70%
+  );
+}
+
+/* ── Conteúdo ──────────────────────────────────────── */
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  max-width: 640px;
+}
+
+.eyebrow {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-muted);
+  position: relative;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "—";
+  margin: 0 0.6em;
+  opacity: 0.5;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: #765523;
+  line-height: 1.08;
+}
+
+.headline em {
+  font-style: normal;
+}
+
+.description {
+  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--color-text-body);
+  max-width: 520px;
+}
+
+.cta {
+  margin-top: 0.5rem;
+}
+
+.ctaBtn {
+  font-size: 0.9375rem;
+  padding: 1.1rem 3rem;
+}

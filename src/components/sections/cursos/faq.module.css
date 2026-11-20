@@ -1,0 +1,16 @@
+.section {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+  background-color: var(--color-white);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+}
+
+.accordionWrapper {
+  width: 100%;
+}

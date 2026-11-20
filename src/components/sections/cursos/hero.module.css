@@ -1,0 +1,129 @@
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 0% 50%,
+    rgba(255, 255, 255, 0.07) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.eyebrow {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  color: var(--color-white);
+}
+
+.description {
+  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 440px;
+}
+
+.impact {
+  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
+  color: rgba(255, 255, 255, 0.95);
+  border-left: 2px solid rgba(255, 255, 255, 0.4);
+  padding-left: 1rem;
+  line-height: 1.55;
+}
+
+.imageWrapper {
+  position: relative;
+}
+
+.image {
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 420px;
+  margin-left: auto;
+}
+
+.imageDecor {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.5rem;
+  width: 55%;
+  height: 55%;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-xl);
+  z-index: -1;
+}
+
+/* ── Responsivo ──────────────────────────────────── */
+
+/* NOVO: Remove a altura forçada para tablets e telas menores */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto; /* Permite que a altura se adapte perfeitamente ao conteúdo */
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .imageWrapper {
+    order: -1;
+  }
+
+  .image {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .imageDecor {
+    display: none;
+  }
+
+  .content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .impact {
+    border-left: none;
+    padding-left: 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    padding-top: 0.75rem;
+    text-align: center; /* Alterado de left para center */
+  }
+}

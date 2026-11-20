@@ -1,0 +1,155 @@
+.about {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.imageWrapper {
+  position: relative;
+  position: sticky;
+  top: 4rem;
+}
+
+.image {
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-xl);
+}
+
+.imageAccent {
+  position: absolute;
+  top: -1.5rem;
+  left: -1.5rem;
+  width: 55%;
+  height: 55%;
+  border: 1.5px solid rgba(178, 132, 50, 0.18);
+  border-radius: var(--radius-xl);
+  z-index: -1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* NOVO: Estilo para o pequeno texto antes do título */
+.eyebrow {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-muted);
+  margin-bottom: -0.75rem; /* Puxa o título um pouco mais para cima para não ficar muito separado */
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-gold-dark);
+  line-height: 1.1;
+}
+
+.highlight {
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--color-gold);
+  font-weight: 400;
+  border-left: 3px solid var(--color-gold-light);
+  padding-left: 1rem;
+}
+
+.highlight strong {
+  font-weight: 500;
+}
+
+.text {
+  font-size: clamp(0.9375rem, 1.4vw, 1rem);
+  line-height: 1.75;
+  color: var(--color-text-body);
+}
+
+/* Quote de destaque */
+.quote {
+  margin: 0.5rem 0 0;
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(178, 132, 50, 0.05) 0%, rgba(211, 164, 79, 0.08) 100%);
+  border: 1px solid rgba(178, 132, 50, 0.14);
+  position: relative;
+}
+
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.5rem;
+  left: 1rem;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--color-gold-light);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.quoteText {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--color-gold-dark);
+  display: block;
+}
+
+/* ── Responsivo ──────────────────────────────────── */
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .imageWrapper {
+    position: static;
+  }
+
+  .image {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .imageAccent {
+    display: none;
+  }
+  
+  /* NOVO: Centraliza todo o conteúdo textual */
+  .content {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* NOVO: Ajusta o destaque para ficar centralizado sem a borda torta */
+  .highlight {
+    border-left: none; /* Remove a borda esquerda */
+    border-top: 2px solid rgba(178, 132, 50, 0.3); /* Adiciona uma borda no topo, seguindo o padrão de outras seções */
+    padding-left: 0;
+    padding-top: 0.75rem;
+  }
+  
+  /* NOVO: Centraliza o texto dentro do quote */
+  .quote {
+    text-align: center;
+  }
+  
+  /* NOVO: Opcional - centraliza as aspas na citação */
+  .quote::before {
+    left: 50%;
+    transform: translateX(-50%);
+    top: -1rem;
+  }
+}

@@ -1,0 +1,140 @@
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 100% 50%,
+    rgba(178, 132, 50, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+/* ── Conteúdo ─────────────────────────────────────── */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-muted);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.1;
+  color: var(--color-gold-dark);
+}
+
+.description {
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+  line-height: 1.4;
+  color: var(--color-text-body);
+  max-width: 480px;
+}
+
+.complement {
+  font-size: clamp(0.875rem, 1.4vw, 1rem);
+  line-height: 1.65;
+  color: var(--color-gold-dark);
+  border-left: 2px solid var(--color-gold);
+  padding-left: 1rem;
+}
+
+/* ── Imagem ────────────────────────────────────────── */
+.imageWrapper {
+  position: relative;
+}
+
+.image {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  max-width: 440px;
+  margin-left: auto;
+}
+
+.imageDecor {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.5rem;
+  width: 60%;
+  height: 60%;
+  border: 1.5px solid rgba(178, 132, 50, 0.2);
+  border-radius: var(--radius-xl);
+  z-index: -1;
+}
+
+/* ── Responsivo ───────────────────────────────────── */
+
+/* NOVO: Remove a altura forçada para tablets e telas menores */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Mobile: foto em cima, conteúdo embaixo */
+  .imageWrapper {
+    order: -1;
+  }
+
+  .image {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .imageDecor {
+    display: none;
+  }
+
+  .content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .complement {
+    border-left: none;
+    padding-left: 0;
+    border-top: 2px solid var(--color-gold);
+    padding-top: 0.75rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .image {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,220 @@
+.section {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+  background-color: var(--color-cream);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 100%;
+}
+
+/* ── Header da Seção ──────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 0.625rem;
+  margin-bottom: 0; /* Removi o margin-bottom pois o container já tem gap de 3rem */
+  max-width: 520px;
+}
+
+.sectionEyebrow {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-muted);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-gold-dark);
+  line-height: 1.1;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(178, 132, 50, 0.15);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold-muted);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  color: var(--color-gold-dark);
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+.description {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-body);
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-bottom: 2.5rem;
+  flex-grow: 1;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-text-dark);
+  line-height: 1.4;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--color-gold);
+  margin-top: 2px;
+}
+
+.cardFooter {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.ctaBtn {
+  width: 100%;
+}
+
+.paymentInfo {
+  display: flex;
+  flex-direction: column; /* Coloca o ícone em cima e o texto embaixo */
+  align-items: center;
+  gap: 1rem; /* Reduzido de 1.25rem para 1rem para ficar mais harmônico */
+  background: var(--color-white);
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(178, 132, 50, 0.1);
+  box-shadow: var(--shadow-sm);
+  max-width: 600px;
+  text-align: center;
+}
+
+.paymentInfo p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-body);
+  text-align: center; /* Alterado de right para center */
+}
+
+.shieldIcon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  color: var(--color-gold-muted);
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* ── 3º Card no Tablet: Ocupa 100% e adota layout horizontal ── */
+  .grid > article:last-child {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    
+    /* Transforma o interior do card em 2 colunas */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* Ajusta os espaçamentos e alinhamentos internos do 3º card */
+  .grid > article:last-child .cardHeader {
+    margin-bottom: 0;
+    text-align: left; /* O alinhamento à esquerda preenche melhor o espaço horizontal */
+  }
+
+  .grid > article:last-child .featureList {
+    margin-bottom: 0;
+  }
+
+  .grid > article:last-child .cardFooter {
+    grid-column: 1 / -1; /* Faz o botão atravessar as duas colunas na base */
+  }
+
+  .popularCard {
+    transform: none;
+  }
+  .popularCard:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+  
+  /* ── Reseta o 3º card no celular para voltar a ficar igual aos outros ── */
+  .grid > article:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .grid > article:last-child .cardHeader {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  
+  .grid > article:last-child .featureList {
+    margin-bottom: 2.5rem;
+  }
+}

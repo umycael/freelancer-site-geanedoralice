@@ -1,0 +1,129 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  cursor: grab;
+  user-select: none;
+  background-color: var(--color-cream);
+}
+
+.viewport:active {
+  cursor: grabbing;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-gold-dark);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-base), color var(--transition-base), transform var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.arrow:hover {
+  background: var(--color-gold);
+  color: var(--color-white);
+  transform: scale(1.05);
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Versão clara (para seções douradas) */
+[class~="section-gold"] .arrow {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--color-white);
+}
+
+[class~="section-gold"] .arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--color-white);
+}
+
+.dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(178, 132, 50, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition-base), transform var(--transition-fast), width var(--transition-base);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.dot.dotActive {
+  background: var(--color-gold);
+  transform: scale(1.2);
+  width: 20px;
+  border-radius: 3px;
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+[class~="section-gold"] .dot {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+[class~="section-gold"] .dot.dotActive {
+  background: var(--color-white);
+}
+
+.counter {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--color-gold-muted);
+}
+
+[class~="section-gold"] .counter {
+  color: rgba(255, 255, 255, 0.65);
+}
