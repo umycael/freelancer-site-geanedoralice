@@ -48,6 +48,11 @@ const resultadosData = [
     imagem: "/images/procedimentos/resultados/resultado-8.jpg",
     alt: "Detalhe de lábios com acabamento brilhante após spa labial",
   },
+  {
+    id: 9,
+    imagem: "/images/procedimentos/resultados/resultado-9.jpg",
+    alt: "Detalhes de um resultado de um tratamento podal",
+  }
 ];
 
 export default function ProcedimentosResultados() {

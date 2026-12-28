@@ -22,10 +22,14 @@ const courses = [
       "Patologias",
       "Contra Indicação",
       "Ficha de Anamnese",
+      "Intercorrências",
+      "Como agir se surgir Intercorrências",
+      "2 Métodos de Cera (Hidrossolúvel e Rollon)",
       "Certificado Emoldurado",
       "Coffee Break",
       "Materiais Inclusos",
-      "15 Horas de Duração"
+      "15 Horas de Duração",
+      "Suporte Pós Curso por 3 meses via WhatsApp"
     ]
   },
   // 2º Card: Epilação (O popular agora fica no meio)
@@ -48,28 +52,34 @@ const courses = [
       "Certificado Emoldurado",
       "Coffee Break",
       "Materiais Inclusos",
-      "15 Horas de Duração"
+      "15 Horas de Duração",
+      "Suporte Pós Curso por 3 meses via WhatsApp"
     ]
   },
   // 3º Card: Spa e Plástica dos Pés (Mantido no final)
   {
     id: "spa-pes",
     popular: false,
-    title: "Spa e Plástica dos Pés",
-    description: "Cuide da saúde e beleza dos pés, com técnicas modernas e sem cortes.",
+    title: "Tratamento Podal e\nSpa Lucrativo",
+    description: "Módulo internacional com instrutora autorizada da marca lore pé.",
     whatsappLink: siteConfig.whatsappLinks.cursoPes,
     features: [
-      "Tratamento podal para Calosidades",
-      "Renovação da Pele Plantar",
-      "Indicação Home Care",
-      "Indicação de Produtos p/ Fungos",
-      "Procedimento sem Cortes",
+      "Cronograma e Lista de Materiais",
+      "Tratamento Podal",
+      "Tratamento para Rachaduras e Fisuras abertas",
+      "Tratamento para Micoses de unhas",
+      "Spa dos Pés lucrativo",
+      "Estudo sobre as camadas da pele",
+      "Anatomia dos Pés",
+      "Protocolos para Gestantes",
+      "As contra indicações",
+      "Patologias",
+      "Óleos Essenciais e suas Indicações",
       "Ficha de Anamnese",
-      "Escalda Pés + Aromaterapia",
       "Certificado Emoldurado",
       "Coffee Break",
-      "Materiais Inclusos",
-      "5 Horas de Duração"
+      "8 Horas de Duração",
+      "Suporte Pós Curso por 3 meses via WhatsApp"
     ]
   }
 ];

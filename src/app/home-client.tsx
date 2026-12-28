@@ -9,7 +9,7 @@ const links = [
   {
     id: "agendar-avaliacao",
     label: "Agendar sua Avaliação",
-    sublabel: "Clique e fale pelo WhatsApp",
+    sublabel: "Clique e agende sua avaliação ou horário pelo meu WhatsApp!",
     href: siteConfig.whatsappLinks.avaliacao,
     external: true,
     icon: (
@@ -22,7 +22,7 @@ const links = [
   {
     id: "cursos",
     label: "Meus Cursos",
-    sublabel: "Formação profissional completa",
+    sublabel: "Inicie sua jornada profissional na estética com meus cursos profissionais!",
     href: "/cursos",
     external: true,
     icon: (
@@ -36,7 +36,7 @@ const links = [
   {
     id: "procedimentos",
     label: "Procedimentos e Atendimentos",
-    sublabel: "Epilação, Design de Sobrancelha, Brow Lamination e Plástica dos Pés",
+    sublabel: "Conheça meu trabalho e encontre o atendimento ideal para você.",
     href: "/procedimentos",
     external: true,
     icon: (
@@ -50,7 +50,7 @@ const links = [
   {
     id: "contato",
     label: "Meu Contato",
-    sublabel: "Tire suas dúvidas",
+    sublabel: "Tire suas dúvidas sobre horários, atendimentos ou cursos pelo meu WhatsApp!",
     href: siteConfig.whatsappLinks.duvidas,
     external: true,
     icon: (

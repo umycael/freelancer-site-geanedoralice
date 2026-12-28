@@ -20,9 +20,9 @@ const especializacoes = [
 },
   {
     num: "03",
-    title: "Spa e Plástica dos Pés",
+    title: "Tratamento Podal e Spa Lucrativo",
     description:
-      "Aprenda dois protocolos completos, do spa à plástica dos pés! Comece seu negócio com baixo investimento, atendendo em qualquer lugar e conquistando sua independência financeira.",
+      "Um curso a nível internacional, com instrutora autorizada pela marca Lore Pé. Com baixo investimento e, o melhor, você já sai com o kit básico como bônus, incluso no valor do curso!",
   },
 ];
 
