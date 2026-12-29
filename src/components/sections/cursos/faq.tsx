@@ -21,7 +21,7 @@ const faqItems = [
   },
   {
     question: "Como funciona o suporte para dúvidas?",
-    answer: "Você contará com suporte pós-curso durante 3 meses, período em que poderá esclarecer suas dúvidas e receber orientações sempre que necessário, garantindo um aproveitamento do conteúdo aprendido."
+    answer: "Nossas alunas têm suporte por 3 meses diretamente com a professora Geane para tirar suas dúvidas sempre que surgirem. Aproveite esse período de suporte para esclarecer todas as suas dúvidas!"
   },
   {
     question: "Quais as formas de pagamento?",

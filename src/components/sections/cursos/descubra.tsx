@@ -12,8 +12,8 @@ const eixos = [
   },
   {
     num: "02",
-    title: "Precificação Premium",
-    text: "O segredo para cobrar até 3x mais que a concorrência e ainda ter fila de espera de clientes.",
+    title: "Um Curso além da Técnica",
+    text: "Nossos cursos, além de ensinarem técnicas nos procedimentos, também ensinam estratégias para encantar suas clientes no atendimento e, assim, fidelizá-las!",
   },
   {
     num: "03",
